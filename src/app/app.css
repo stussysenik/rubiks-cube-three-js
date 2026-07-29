@@ -1,0 +1,400 @@
+/**
+ * Chrome.
+ *
+ * One scale, used everywhere: 24px rows and controls, 8px gutters, 1px
+ * hairlines, 2-6px radii, 11/12/14px type. Nothing here is sized by eye — a
+ * value that is not on the scale is a bug in this file.
+ *
+ * The chrome is achromatic on purpose. The six sticker colours are the only
+ * saturated pixels on screen, so the cube reads as the subject and everything
+ * around it reads as instrument. Colour elsewhere marks state and nothing else.
+ */
+
+:root {
+  --bg: #08080a;
+  --panel: #0d0d10;
+  --sunk: #0a0a0c;
+  --line: #1b1b20;
+  --line-hi: #2a2a31;
+  --ink: #e7e7ea;
+  --dim: #8a8a94;
+  --faint: #4d4d56;
+  --hot: #d1552c;
+
+  --row: 24px;
+  --gut: 8px;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Values are tabular so a column of numbers does not shimmer as it counts. */
+.v,
+.ev-seq,
+.ev-dt,
+.ev-home,
+.ev-note {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+.k {
+  font-size: 11px;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+
+.v {
+  color: var(--dim);
+}
+
+.dim {
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.shell {
+  display: grid;
+  grid-template-rows: 32px 1fr;
+  height: 100dvh;
+}
+
+/* ---- title bar ---- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--gut);
+  padding: 0 var(--gut);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.mark {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sep {
+  width: 1px;
+  height: 12px;
+  background: var(--line-hi);
+}
+
+.grow {
+  flex: 1;
+}
+
+/* ---- layout ---- */
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 264px 312px;
+  min-height: 0;
+}
+
+/* Studio is a client boundary, not a box. `contents` lets the viewport and the
+   rail sit directly in the page grid instead of nesting a redundant wrapper. */
+.studio {
+  display: contents;
+}
+
+.viewport {
+  position: relative;
+  min-width: 0;
+  background:
+    radial-gradient(120% 90% at 50% 40%, #131318 0%, var(--bg) 62%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.viewport-tag {
+  position: absolute;
+  left: var(--gut);
+  bottom: var(--gut);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--row);
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(8, 8, 10, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.rail,
+.ledger {
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-hi) transparent;
+}
+
+.ledger {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- panels ---- */
+
+.panel {
+  border-bottom: 1px solid var(--line);
+}
+
+.panel:last-child {
+  border-bottom: none;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--row);
+  padding: 0 var(--gut);
+  background: var(--sunk);
+  border-bottom: 1px solid var(--line);
+}
+
+.title h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ---- controls ---- */
+
+.acts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  padding: var(--gut);
+}
+
+.act {
+  height: var(--row);
+  padding: 0 6px;
+  border: 1px solid var(--line-hi);
+  border-radius: 3px;
+  background: #121216;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 90ms linear, border-color 90ms linear;
+}
+
+.act:hover {
+  background: #1a1a20;
+  border-color: #3a3a44;
+}
+
+.act:active {
+  background: #0e0e12;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  padding: var(--gut);
+}
+
+.key {
+  height: var(--row);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #101014;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 90ms linear, color 90ms linear;
+}
+
+.key:hover {
+  background: #1c1c22;
+  color: var(--ink);
+}
+
+/* ---- property rows ---- */
+
+.props {
+  margin: 0;
+  padding: 0 0 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--gut);
+  height: var(--row);
+  padding: 0 var(--gut);
+}
+
+.row dt {
+  font-size: 11px;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.row.warn .v {
+  color: var(--hot);
+}
+
+/* A meter says "how far" at a glance; the number beside it says exactly. */
+.meter {
+  width: 44px;
+  height: 2px;
+  background: var(--line-hi);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left center;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- history ---- */
+
+.history {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-hi) transparent;
+}
+
+/* An empty log shows its structure — zero rows — not a sentence. */
+.rows-empty {
+  height: var(--row);
+  border-bottom: 1px solid var(--line);
+}
+
+.ev {
+  display: grid;
+  grid-template-columns: 44px 58px 1fr 22px 40px;
+  align-items: center;
+  gap: 6px;
+  height: var(--row);
+  padding: 0 var(--gut);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--dim);
+}
+
+.ev:hover {
+  background: #131318;
+}
+
+.ev.is-current {
+  background: #16161c;
+  box-shadow: inset 2px 0 0 var(--ink);
+}
+
+.ev-seq {
+  color: var(--faint);
+}
+
+.ev-kind {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.ev-note {
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ev-home,
+.ev-dt {
+  color: var(--faint);
+  text-align: right;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 var(--gut);
+  border-top: 1px solid var(--line);
+  background: var(--sunk);
+}
+
+.more .act {
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .main {
+    grid-template-columns: 1fr 232px;
+  }
+
+  .ledger {
+    display: none;
+  }
+}

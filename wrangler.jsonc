@@ -1,0 +1,46 @@
+{
+  // Schema reference for wrangler configuration
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  "name": "rubiks-cube",
+
+  // Entry point for your worker
+  "main": "src/worker.tsx",
+
+  // Compatibility settings
+  "compatibility_date": "2025-08-21",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Assets configuration
+  "assets": {
+    "binding": "ASSETS"
+  },
+
+  // Observability settings
+  "observability": {
+    "enabled": true
+  },
+
+  // One Durable Object per cube. CubeLog owns the history and is the single
+  // writer for it; RealtimeDurableObject is Redwood's own, which pushes a
+  // re-render to every client watching the same log.
+  "durable_objects": {
+    "bindings": [
+      { "name": "CUBE_LOG", "class_name": "CubeLog" },
+      { "name": "REALTIME", "class_name": "RealtimeDurableObject" }
+    ]
+  },
+
+  // new_sqlite_classes, not new_classes: CubeLog stores its history in the
+  // object's embedded SQLite, which is only available to classes declared here.
+  // The tag is permanent — changing it re-creates the objects and drops the log.
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["CubeLog", "RealtimeDurableObject"]
+    }
+  ],
+
+  // Environment variables
+  "vars": {}
+}
